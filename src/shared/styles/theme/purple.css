@@ -1,0 +1,27 @@
+:root[data-theme="purple"] {
+  --color-bg: oklch(98.8% 0.012 295);
+  --color-fg: oklch(20% 0.02 290);
+
+  --color-surface: oklch(97.4% 0.014 295);
+  --color-card: oklch(99.2% 0.006 295);
+  --color-popover: oklch(99.2% 0.006 295);
+
+  --color-muted-fg: oklch(45% 0.02 290);
+  --color-subtle-fg: oklch(56% 0.015 290);
+
+  --color-border: oklch(92% 0.02 295);
+  --color-border-strong: oklch(88% 0.035 295);
+  --color-input: oklch(92% 0.02 295);
+
+  --color-primary: oklch(58% 0.22 295);
+  --color-primary-fg: oklch(99% 0.01 260);
+  --color-ring: oklch(62% 0.22 295);
+
+  --color-accent: oklch(94.8% 0.04 295);
+  --color-accent-fg: oklch(30% 0.14 295);
+
+  --color-muted: oklch(95.6% 0.02 295);
+  --color-muted-2: oklch(92.6% 0.03 295);
+
+  --color-overlay: oklch(18% 0.02 260);
+}

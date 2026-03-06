@@ -1,0 +1,27 @@
+:root[data-theme="pink"] {
+  --color-bg: oklch(99% 0.01 350);
+  --color-fg: oklch(20% 0.02 300);
+
+  --color-surface: oklch(97.6% 0.012 350);
+  --color-card: oklch(99.4% 0.006 350);
+  --color-popover: oklch(99.4% 0.006 350);
+
+  --color-muted-fg: oklch(45% 0.02 320);
+  --color-subtle-fg: oklch(56% 0.015 320);
+
+  --color-border: oklch(92% 0.02 350);
+  --color-border-strong: oklch(88% 0.035 350);
+  --color-input: oklch(92% 0.02 350);
+
+  --color-primary: oklch(60% 0.22 350);
+  --color-primary-fg: oklch(99% 0.01 260);
+  --color-ring: oklch(62% 0.22 350);
+
+  --color-accent: oklch(95% 0.04 350);
+  --color-accent-fg: oklch(30% 0.14 350);
+
+  --color-muted: oklch(95.8% 0.02 350);
+  --color-muted-2: oklch(92.8% 0.03 350);
+
+  --color-overlay: oklch(18% 0.02 260);
+}

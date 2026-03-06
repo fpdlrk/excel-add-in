@@ -1,0 +1,29 @@
+:root[data-theme="white"] {
+  --color-bg: oklch(100% 0.00011 271.152);
+  --color-fg: oklch(20% 0.02 260);
+
+  --color-surface: oklch(98.511% 0.00011 271.152);
+  --color-card: oklch(99.5% 0.003 260);
+  --color-popover: oklch(99.5% 0.003 260);
+
+  --color-muted-fg: oklch(45% 0.02 260);
+  --color-subtle-fg: oklch(55% 0.015 260);
+
+  --color-border: oklch(91.5% 0.01 260);
+  --color-border-strong: oklch(87% 0.015 260);
+  --color-input: oklch(91.5% 0.01 260);
+
+  --color-primary: oklch(60% 0.2 255);
+  --color-primary-fg: oklch(99% 0.01 260);
+  --color-ring: oklch(60% 0.2 255);
+
+  --color-accent: oklch(95% 0.03 255);
+  --color-accent-fg: oklch(30% 0.12 255);
+
+  --color-muted: oklch(95.5% 0.01 260);
+  --color-muted-2: oklch(92% 0.012 260);
+
+  --color-overlay: oklch(18% 0.02 260);
+
+  /* 여기 부터 신규 */
+}

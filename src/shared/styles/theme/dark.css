@@ -1,0 +1,40 @@
+:root[data-theme="dark"] {
+  --color-bg: oklch(16% 0.02 260);
+  --color-fg: oklch(92% 0.01 260);
+
+  --color-surface: oklch(20% 0.02 260);
+  --color-card: oklch(23% 0.02 260);
+  --color-popover: oklch(14% 0.02 260);
+
+  --color-muted-fg: oklch(76% 0.01 260);
+  --color-subtle-fg: oklch(66% 0.01 260);
+
+  --color-border: oklch(30% 0.02 260);
+  --color-border-strong: oklch(38% 0.02 260);
+  --color-input: oklch(38% 0.02 260);
+
+  --color-primary: oklch(74% 0.16 255);
+  --color-primary-fg: oklch(14% 0.02 260);
+  --color-ring: oklch(78% 0.16 255);
+
+  --color-accent: oklch(28% 0.02 260);
+  --color-accent-fg: oklch(92% 0.01 260);
+
+  --color-muted: oklch(26% 0.02 260);
+  --color-muted-2: oklch(34% 0.02 260);
+
+  /* 상태색: 다크에서 눈에 띄게 조금 밝게 */
+  --color-success: oklch(74% 0.14 150);
+  --color-success-fg: oklch(14% 0.02 260);
+
+  --color-warning: oklch(86% 0.14 85);
+  --color-warning-fg: oklch(14% 0.02 260);
+
+  --color-danger: oklch(72% 0.18 25);
+  --color-danger-fg: oklch(14% 0.02 260);
+
+  --color-info: oklch(82% 0.12 220);
+  --color-info-fg: oklch(14% 0.02 260);
+
+  --color-overlay: oklch(12% 0.02 260);
+}
