@@ -14,6 +14,7 @@
   body {
     margin: 0;
     font-family: "Noto Sans KR";
+    overflow: hidden;
     /* background-color: var(--color-bg);
     color: var(--color-fg); */
     @apply bg-background-default text-foreground;
@@ -25,6 +26,23 @@
 }
 
 @layer components {
+  .line-l {
+    @apply border-l;
+  }
+
+  .tbl-td {
+    @apply p-2 h-full flex items-center;
+  }
+
+  .label-text {
+    @apply text-sm text-text-color-100;
+  }
+}
+
+@layer utilities {
+  .progress-sm {
+    @apply h-1.5! bg-primary/5! [&>div]:bg-text-color-100;
+  }
 }
 
 @theme inline {
@@ -78,6 +96,10 @@
   /* --text-sm: 0.75rem;
   --text-base: 1rem; */
   --radius: 0.75rem;
+
+  --color-brand-100: var(--brand-100);
+  --color-brand-200: var(--brand-200);
+  --color-brand-300: var(--brand-300);
 }
 
 :root {
@@ -97,7 +119,7 @@
   --accent: oklch(0.97 0 0);
   --accent-foreground: oklch(0.205 0 0);
   --destructive: oklch(0.577 0.245 27.325);
-  --border: oklch(0.922 0 0);
+  --border: oklch(0.904 0 0);
   --input: oklch(0.922 0 0);
   --ring: oklch(0.708 0 0);
   --chart-1: oklch(0.646 0.222 41.116);
@@ -123,6 +145,10 @@
 
   --text-color-100: oklch(0.439 0 0);
   --desc: oklch(0.439 0 0);
+
+  --brand-100: oklch(0.54 0.21 286);
+  --brand-200: oklch(76.958% 0.12801 215.295);
+  --brand-300: oklch(81.407% 0.22038 148.638);
 }
 
 .dark {
@@ -167,4 +193,8 @@
 
   --text-color-100: oklch(0.439 0 0);
   --desc: oklch(0.439 0 0);
+
+  --brand-100: oklch(0.54 0.21 286);
+  --brand-200: oklch(76.958% 0.12801 215.295);
+  --brand-300: oklch(81.407% 0.22038 148.638);
 }

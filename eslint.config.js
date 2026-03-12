@@ -29,10 +29,11 @@ export default [
     },
     rules: {
       ...reactHooks.configs.recommended.rules,
-      "react-refresh/only-export-components": [
-        "warn",
-        { allowConstantExport: true },
-      ],
+      // any 타입 사용 허용
+      "@typescript-eslint/no-explicit-any": "off",
+      // 사용하지 않는 변수 허용
+      "@typescript-eslint/no-unused-vars": "off",
+      "react-refresh/only-export-components": ["warn", { allowConstantExport: true }],
     },
   },
 

@@ -31,9 +31,9 @@
   transform: rotate(180deg);
 }
 
-.nodeWrapper .expandIconWrapper.isOpen svg path {
+/* .nodeWrapper .expandIconWrapper.isOpen svg path {
   fill: #4f5272;
-}
+} */
 
 .nodeWrapper .labelGridItem {
   padding-inline-start: 8px;
@@ -58,8 +58,7 @@
 }
 
 .wrapper {
-  font-family: sans-serif;
-  padding: 20px;
+  font-size: 13px;
 }
 
 .treeRoot {

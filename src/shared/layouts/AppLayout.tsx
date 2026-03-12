@@ -1,19 +1,23 @@
-import { Outlet, Link } from "react-router-dom";
+import { Outlet, Link, useNavigate } from "react-router-dom";
 import { Avatar, AvatarFallback, AvatarImage, Button, CustomTooltip } from "../components/ui";
-// import { SquareTerminal } from "lucide-react";
 import * as Icons from "lucide-react";
 import { type LucideIcon } from "lucide-react";
 
 const menus = [
-  { label: "카테고리 관리", url: "", icon: "LayoutGrid" },
-  { label: "문서관리", url: "", icon: "FileSliders" },
-  { label: "로그관리", url: "", icon: "Logs" },
-  { label: "데이터 설정", url: "", icon: "Database" },
+  { id: "000", label: "대쉬보드", url: "/dashboard", icon: "ChartColumnStacked" },
+  { id: "001", label: "카테고리 관리", url: "/category/0/default", icon: "LayoutGrid" },
+  { id: "002", label: "문서관리", url: "/document/0/default", icon: "FileSliders" },
+  { id: "003", label: "로그관리", url: "", icon: "Logs" },
+  { id: "004", label: "데이터 설정", url: "", icon: "Database" },
 ];
 export const AppLayout = () => {
+  const navigate = useNavigate();
+  const handleClick = (v: any) => {
+    navigate(v.url);
+  };
   return (
-    <div className="min-h-screen flex flex-col h-screen w-screen">
-      <header className="h-12 border-b flex items-center px-4 ">
+    <div className="flex flex-col min-h-screen h-screen w-screen overflow-hidden">
+      <header className="h-12 border-b flex items-center px-4 shrink-0">
         <Link to="/">로고</Link>
         <div className="ml-auto flex gap-2 items-center">
           <CustomTooltip message="추가">
@@ -29,17 +33,19 @@ export const AppLayout = () => {
         </div>
       </header>
 
-      <main className="flex flex-1">
-        <div className="w-50 block border-r p-2">
-          <div className="flex flex-col items-start">
+      <main className="flex flex-1 min-h-0 overflow-auto">
+        <div className="w-50 block border-r p-2 shrink-0">
+          <div className="flex flex-col items-start gap-1">
             {menus.map((m) => {
               const IconComponent =
                 (Icons[m.icon as keyof typeof Icons] as LucideIcon) ?? Icons.HelpCircle;
               return (
                 <Button
+                  key={m.id}
                   variant="ghost"
                   className="w-full justify-start rounded-[4px] tracking-tight font-medium text-text-color-100 hover:text-foreground"
                   size="sm"
+                  onClick={() => handleClick(m)}
                 >
                   <IconComponent className="size-4 text-text-color-100" />
                   {m.label}
