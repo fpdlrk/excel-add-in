@@ -139,7 +139,10 @@ const Node: React.FC<{
           }}
         />
       )}
-      <div className={styles.labelGridItem}>{node.text}</div>
+      <div className={styles.labelGridItem}>
+        {node.text}
+        {node.parent}
+      </div>
       <div className={`${styles.expandIconWrapper} ${isOpen ? styles.isOpen : ""}`}>
         {node.droppable && <ChevronDown className="size-4" />}
       </div>

@@ -102,7 +102,7 @@ export const DocumentMng = () => {
             </CustomTooltip>
           </div>
 
-          <div className="p-1">
+          <div className="">
             <FlexBox
               orientation="horizontal"
               className="items-center bg-background-surface-100 p-2 gap-2"
@@ -131,7 +131,19 @@ export const DocumentMng = () => {
               </div>
             </FlexBox>
 
-            <Directory treeData={filteredMenus} setTreeData={setTreeData} treeRef={treeRef} />
+            {filteredMenus.map((item) => {
+              return (
+                <Button
+                  variant="ghost"
+                  className="flex w-full border-t p-3 gap-1 justify-start flex-col items-start h-auto rounded-none"
+                >
+                  <h2 className="text-xs font-medium tracking-tight">{item.fileNm}</h2>
+                  <p className="text-xs text-text-color-100/60">{item.text}</p>
+                </Button>
+              );
+            })}
+
+            {/* <Directory treeData={filteredMenus} setTreeData={setTreeData} treeRef={treeRef} /> */}
           </div>
         </ResizablePanel>
         <ResizableHandle withHandle />

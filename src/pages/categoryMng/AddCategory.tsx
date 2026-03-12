@@ -38,7 +38,7 @@ export const AddCategory = ({ treeData, open, onOpenChange }: TreeProps) => {
     console.log(e);
   };
 
-  console.log(dropableData);
+  console.log(treeData);
 
   return (
     <Dialog

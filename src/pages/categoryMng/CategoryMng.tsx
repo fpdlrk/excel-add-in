@@ -1,4 +1,11 @@
-import { ListChevronsDownUp, ListChevronsUpDown, Plus, SearchIcon } from "lucide-react";
+import {
+  FolderCog,
+  FolderTree,
+  ListChevronsDownUp,
+  ListChevronsUpDown,
+  Plus,
+  SearchIcon,
+} from "lucide-react";
 import {
   ResizablePanelGroup,
   ResizablePanel,
@@ -70,18 +77,10 @@ export const CategoryMng = () => {
         className="w-full h-full  border-r [&>div:first-child]:min-w-[280px]!"
       >
         <ResizablePanel defaultSize="280px" maxSize="500px">
-          <div className="flex  items-center border-b ">
-            <h2 className="font-semibold p-4 px-5">카테고리 관리</h2>
-            <CustomTooltip message="카테고리 추가">
-              <Button
-                variant="outline"
-                size="xs"
-                className="group ml-auto text-xs w-7 mr-4 border-dashed border-brand-100/50 bg-brand-100/10"
-                onClick={() => setAddOpen(true)}
-              >
-                <Plus className="size-3.5 text-brand-100 transition-transform group-hover:rotate-180" />
-              </Button>
-            </CustomTooltip>
+          <div className="flex  items-center border-b bg-background-surface-200/50">
+            <h2 className="font-semibold p-4 px-5 flex gap-1.5 items-center">
+              <FolderTree className="size-5 text-text-color-100" /> 카테고리 관리
+            </h2>
           </div>
 
           <div className="p-1">
@@ -100,6 +99,16 @@ export const CategoryMng = () => {
                 </InputGroupAddon>
               </InputGroup>
               <div className="flex gap-1  ml-auto">
+                <CustomTooltip message="카테고리 추가">
+                  <Button
+                    variant="outline"
+                    size="xs"
+                    className="group ml-auto text-xs w-7 border-dashed border-brand-100/50 bg-brand-100/10"
+                    onClick={() => setAddOpen(true)}
+                  >
+                    <Plus className="size-3.5 text-brand-100 transition-transform group-hover:rotate-180" />
+                  </Button>
+                </CustomTooltip>
                 <CustomTooltip message="전체열기/닫기">
                   <Button variant="outline" size="xs" onClick={handleOpen} className="w-7">
                     {treeOpen ? (
@@ -120,7 +129,10 @@ export const CategoryMng = () => {
           <div className="@container flex justify-center p-10">
             <div className="@container flex flex-col w-full max-w-[1600px] space-y-6 @lg:px-10">
               <div data-slot="block-header" className=" flex flex-col gap-2">
-                <h2 className="font-semibold tracking-tighter text-2xl">월간 결산 보고</h2>
+                <FolderCog className="size-8 text-brand-300" />
+                <h2 className="font-semibold tracking-tighter text-2xl text-text-color-100">
+                  월간 결산 보고
+                </h2>
                 <p className="text-sm text-desc">
                   매월 재무팀에서 작성하는 월간 결산 보고서 관련 문서를 관리하는 카테고리입니다.
                 </p>
