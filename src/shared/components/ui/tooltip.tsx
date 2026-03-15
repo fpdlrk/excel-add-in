@@ -55,13 +55,14 @@ function TooltipContent({
 type Props = {
   children: React.ReactNode;
   message: string;
+  side?: "left" | "top"| "bottom"| "right";
 };
 
-export const CustomTooltip = ({ children, message }: Props) => {
+export const CustomTooltip = ({ children, message, ...props }: Props) => {
   return (
-    <Tooltip>
+    <Tooltip { ...props}>
       <TooltipTrigger asChild>{children}</TooltipTrigger>
-      <TooltipContent>{message}</TooltipContent>
+      <TooltipContent  { ...props}>{message}</TooltipContent>
     </Tooltip>
   );
 };

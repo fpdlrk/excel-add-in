@@ -77,9 +77,10 @@ export const CategoryMng = () => {
         className="w-full h-full  border-r [&>div:first-child]:min-w-[280px]!"
       >
         <ResizablePanel defaultSize="280px" maxSize="500px">
-          <div className="flex  items-center border-b bg-background-surface-200/50">
-            <h2 className="font-semibold p-4 px-5 flex gap-1.5 items-center">
-              <FolderTree className="size-5 text-text-color-100" /> 카테고리 관리
+          <div className="flex items-center border-b">
+            <h2 className="font-semibold p-3.5 px-5 flex gap-1.5 items-center text-sm">
+              {/* <FolderTree className="size-5 text-text-color-100" /> */}
+               카테고리 관리
             </h2>
           </div>
 
@@ -128,9 +129,10 @@ export const CategoryMng = () => {
         <ResizablePanel className="bg-background-surface-200/20">
           <div className="@container flex justify-center p-10">
             <div className="@container flex flex-col w-full max-w-[1600px] space-y-6 @lg:px-10">
-              <div data-slot="block-header" className=" flex flex-col gap-2">
-                <FolderCog className="size-8 text-brand-300" />
-                <h2 className="font-semibold tracking-tighter text-2xl text-text-color-100">
+              <div data-slot="block-header" className=" flex flex-col gap-3">
+                
+                <h2 className="flex gap-3 items-center font-semibold tracking-tighter text-2xl">
+                  <FolderCog className="size-7 text-brand-300" />
                   월간 결산 보고
                 </h2>
                 <p className="text-sm text-desc">

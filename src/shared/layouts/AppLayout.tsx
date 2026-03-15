@@ -34,22 +34,24 @@ export const AppLayout = () => {
       </header>
 
       <main className="flex flex-1 min-h-0 overflow-auto">
-        <div className="w-50 block border-r p-2 shrink-0">
+        <div className="group w-14 block border-r p-2 shrink-0">
           <div className="flex flex-col items-start gap-1">
             {menus.map((m) => {
               const IconComponent =
                 (Icons[m.icon as keyof typeof Icons] as LucideIcon) ?? Icons.HelpCircle;
               return (
-                <Button
-                  key={m.id}
-                  variant="ghost"
-                  className="w-full justify-start rounded-[4px] tracking-tight font-medium text-text-color-100 hover:text-foreground"
-                  size="sm"
-                  onClick={() => handleClick(m)}
-                >
-                  <IconComponent className="size-4 text-text-color-100" />
-                  {m.label}
-                </Button>
+                <CustomTooltip message={m.label} side='right'>
+                  <Button
+                    key={m.id}
+                    variant="ghost"
+                    className="w-full justify-start rounded-mn tracking-tight font-medium text-text-color-100 hover:text-foreground px-2.5"
+                    size="lg"
+                    onClick={() => handleClick(m)}
+                  >
+                    <IconComponent className="size-5 text-text-color-100/90" />
+                    {/* <span className="opacity-0 group-hover:opacity-100 transition-opacity">{m.label}</span> */}
+                  </Button>
+                </CustomTooltip>
               );
             })}
           </div>
