@@ -178,7 +178,12 @@ export const changeor: ItemTypes[] = [
   },
 ];
 
-export const History = () => {
+type CategoryTypes = {
+  item: any;
+  setItem: React.Dispatch<React.SetStateAction<any>>;
+};
+
+export const History = ({ item, setItem }: CategoryTypes) => {
   const [open, setOpen] = React.useState(false);
   const [date, setDate] = React.useState<Date | undefined>(new Date("2025-06-01"));
   const [month, setMonth] = React.useState<Date | undefined>(date);

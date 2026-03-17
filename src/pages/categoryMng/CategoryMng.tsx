@@ -1,5 +1,6 @@
 import {
   FolderCog,
+  FolderPlus,
   FolderTree,
   ListChevronsDownUp,
   ListChevronsUpDown,
@@ -21,26 +22,80 @@ import {
 } from "../../shared/components/ui";
 import { type NodeModel, type TreeMethods } from "@minoru/react-dnd-treeview";
 import sampleData from "../../shared/sample-default.json";
-import React, { useMemo, useRef, useState } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import { Default } from "./Default";
 import { ReadAuth } from "./ReadAuth";
 import { History } from "./History";
-import { Directory } from "../../shared/refact-components/directory/Directory";
+import { Directory } from "./directory/Directory";
 import { AddCategory } from "./AddCategory";
-import { useNavigate, useNavigationType, useParams } from "react-router-dom";
+import { useNavigate, useParams } from "react-router-dom";
 import { FlexBox } from "../../shared/refact-components/FlexBox";
 
+import { Controller, useForm } from "react-hook-form";
+import { z } from "zod";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { getPosts } from "../../api/category";
+
+const dataSchema = z.object({
+  code: z.string(),
+  createdAt: z.string(),
+  updatedAt: z.string(),
+  isActive: z.string(),
+  desc: z.string(),
+  fileNm: z.string(),
+});
+
+const schema = z.object({
+  id: z.string(),
+  parent: z.number(),
+  droppable: z.boolean(),
+  text: z.string(),
+  data: dataSchema,
+});
+
+// {
+//     "id": 1,
+//     "parent": 0,
+//     "droppable": true,
+//     "text": "인사팀",
+//     "data": {
+//       "code": "AS001",
+//       "createdAt": "20260312",
+//       "updatedAt": "20260312",
+//       "isActive": "N",
+//       "desc": "설명",
+//       "fileNm": "월간 결산 보고"
+//     }
+//   }
+
 export const CategoryMng = () => {
+  const form = useForm<z.infer<typeof schema>>({
+    resolver: zodResolver(schema),
+    defaultValues: {
+      id: crypto.randomUUID(),
+      parent: 0,
+      droppable: true,
+      text: "",
+      data: {
+        code: "",
+        isActive: "Y",
+        desc: "",
+        fileNm: "",
+      },
+    },
+  });
+
   const { id, tab } = useParams();
   const navigate = useNavigate();
-  const navigationType = useNavigationType();
+
+  console.log(form);
+  console.log("id, tab ", id, tab);
 
   const [treeData, setTreeData] = React.useState<NodeModel[]>(sampleData);
   const [treeOpen, setTreeOpen] = useState(false);
   const [keyword, setKeyword] = useState("");
   const [addOpen, setAddOpen] = useState(false);
-
-  console.log(id, tab, navigationType);
+  const [choiceItem, setChoiceItem] = useState<any>({});
 
   const treeRef = useRef<TreeMethods | null>(null);
 
@@ -70,6 +125,44 @@ export const CategoryMng = () => {
     setKeyword(value);
   };
 
+  const onCategoryClick = (id: number | string) => {
+    const clickItem = treeData.find((item) => {
+      return item.id === id;
+    });
+    setChoiceItem(clickItem);
+
+    navigate(`/category/${id}/default`);
+  };
+
+  const loadPosts = async () => {
+    try {
+      const data = await getPosts();
+
+      console.log("getPosts >>>>>>>>>", data);
+
+      setTreeData(data);
+
+      if (id) {
+        const firstdata = data.find((item: any) => {
+          return String(item.id) === String(id);
+        });
+        navigate(`/category/${id}/${tab ?? "default"}`);
+        setChoiceItem(firstdata);
+        return;
+      }
+      navigate(`/category/${id ?? data[0].id}/${tab ?? "default"}`);
+      setChoiceItem(data[0]);
+    } catch (error) {
+      console.log("목록 조회 실패");
+    }
+  };
+
+  useEffect(() => {
+    loadPosts();
+  }, []);
+
+  console.log(">>>>>>>", choiceItem);
+
   return (
     <>
       <ResizablePanelGroup
@@ -80,11 +173,11 @@ export const CategoryMng = () => {
           <div className="flex items-center border-b">
             <h2 className="font-semibold p-3.5 px-5 flex gap-1.5 items-center text-sm">
               {/* <FolderTree className="size-5 text-text-color-100" /> */}
-               카테고리 관리
+              카테고리 관리
             </h2>
           </div>
 
-          <div className="p-1">
+          <div className="">
             <FlexBox
               orientation="horizontal"
               className=" items-center bg-background-surface-100 p-2"
@@ -107,7 +200,7 @@ export const CategoryMng = () => {
                     className="group ml-auto text-xs w-7 border-dashed border-brand-100/50 bg-brand-100/10"
                     onClick={() => setAddOpen(true)}
                   >
-                    <Plus className="size-3.5 text-brand-100 transition-transform group-hover:rotate-180" />
+                    <FolderPlus className="size-4 text-brand-100" />
                   </Button>
                 </CustomTooltip>
                 <CustomTooltip message="전체열기/닫기">
@@ -122,7 +215,12 @@ export const CategoryMng = () => {
               </div>
             </FlexBox>
 
-            <Directory treeData={filteredMenus} setTreeData={setTreeData} treeRef={treeRef} />
+            <Directory
+              treeData={filteredMenus}
+              setTreeData={setTreeData}
+              treeRef={treeRef}
+              onCategoryClick={onCategoryClick}
+            />
           </div>
         </ResizablePanel>
         <ResizableHandle withHandle />
@@ -130,7 +228,6 @@ export const CategoryMng = () => {
           <div className="@container flex justify-center p-10">
             <div className="@container flex flex-col w-full max-w-[1600px] space-y-6 @lg:px-10">
               <div data-slot="block-header" className=" flex flex-col gap-3">
-                
                 <h2 className="flex gap-3 items-center font-semibold tracking-tighter text-2xl">
                   <FolderCog className="size-7 text-brand-300" />
                   월간 결산 보고
@@ -154,9 +251,9 @@ export const CategoryMng = () => {
                 </TabsList>
               </Tabs>
 
-              {tab === "default" && <Default />}
-              {tab === "readAuth" && <ReadAuth />}
-              {tab === "history" && <History />}
+              {tab === "default" && <Default item={choiceItem} setItem={setChoiceItem} />}
+              {tab === "readAuth" && <ReadAuth item={choiceItem} setItem={setChoiceItem} />}
+              {tab === "history" && <History item={choiceItem} setItem={setChoiceItem} />}
             </div>
           </div>
         </ResizablePanel>

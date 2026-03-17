@@ -150,7 +150,12 @@ const columns: ColumnDef<Payment>[] = [
   },
 ];
 
-export const ReadAuth = () => {
+type CategoryTypes = {
+  item: any;
+  setItem: React.Dispatch<React.SetStateAction<any>>;
+};
+
+export const ReadAuth = ({ item, setItem }: CategoryTypes) => {
   const [addOpen, setAddOpen] = useState(false);
 
   return (

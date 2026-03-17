@@ -20,7 +20,8 @@ function App() {
       {/* 공통 앱 레이아웃 */}
       <Route element={<AppLayout />}>
         <Route path="/dashboard" element={<Dashboard />} />
-        <Route path="/category/:id/:tab" element={<CategoryMng />} />
+        {/* <Route path="/category/:id/:tab" element={<CategoryMng />} /> */}
+        <Route path="/category/:id?/:tab?" element={<CategoryMng />} />
         <Route path="/document/:id/:tab" element={<DocumentMng />} />
       </Route>
 

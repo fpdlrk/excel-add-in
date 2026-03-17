@@ -5,6 +5,7 @@ const useTreeOpenHandler = () => {
   const ref = React.useRef<TreeMethods | null>(null);
 
   const [openIds, setOpenIds] = React.useState<(string | number)[]>([]);
+  const [idx, setIdx] = React.useState<string | number>(0);
 
   const open = (id: number | string) => {
     ref.current?.open(id);
@@ -24,6 +25,7 @@ const useTreeOpenHandler = () => {
     } else {
       open(id);
     }
+    setIdx(id);
   };
 
   const isVisible = (id: number | string, treeData: NodeModel[]): boolean => {
@@ -66,7 +68,7 @@ const useTreeOpenHandler = () => {
     return getHeightOfId(id);
   };
 
-  return { ref, open, close, toggle, getPipeHeight, isVisible, openIds };
+  return { ref, open, close, toggle, getPipeHeight, isVisible, openIds, idx };
 };
 
 export default useTreeOpenHandler;

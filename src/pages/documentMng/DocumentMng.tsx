@@ -89,17 +89,9 @@ export const DocumentMng = () => {
       >
         <ResizablePanel defaultSize="280px" maxSize="500px">
           <div className="flex  items-center border-b ">
-            <h2 className="font-semibold p-4 px-5">문서 관리</h2>
-            <CustomTooltip message="신규문서 추가">
-              <Button
-                variant="outline"
-                size="xs"
-                className="group ml-auto text-xs w-7 mr-4 border-dashed border-brand-100/50 bg-brand-100/10"
-                onClick={() => setAddOpen(true)}
-              >
-                <Plus className="size-3.5 text-brand-100 transition-transform group-hover:rotate-180" />
-              </Button>
-            </CustomTooltip>
+            <h2 className="font-semibold p-3.5 px-5 flex gap-1.5 items-center text-sm">
+              문서 관리
+            </h2>
           </div>
 
           <div className="">
@@ -119,6 +111,17 @@ export const DocumentMng = () => {
               </InputGroup>
 
               <div className="flex gap-1  ml-auto">
+                <CustomTooltip message="신규문서 추가">
+                  <Button
+                    variant="outline"
+                    size="xs"
+                    className="group ml-auto text-xs w-7  border-dashed border-brand-100/50 bg-brand-100/10"
+                    onClick={() => setAddOpen(true)}
+                  >
+                    <Plus className="size-3.5 text-brand-100 transition-transform group-hover:rotate-180" />
+                  </Button>
+                </CustomTooltip>
+
                 <CustomTooltip message="전체열기/닫기">
                   <Button variant="outline" size="xs" onClick={handleOpen} className="w-7">
                     {treeOpen ? (

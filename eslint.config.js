@@ -33,6 +33,7 @@ export default [
       "@typescript-eslint/no-explicit-any": "off",
       // 사용하지 않는 변수 허용
       "@typescript-eslint/no-unused-vars": "off",
+      "react-hooks/set-state-in-effect": "off",
       "react-refresh/only-export-components": ["warn", { allowConstantExport: true }],
     },
   },

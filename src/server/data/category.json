@@ -1,0 +1,45 @@
+[
+  {
+    "id": 1,
+    "parent": 0,
+    "droppable": true,
+    "text": "인사팀",
+    "data": {
+      "code": "AS001",
+      "createdAt": "20260312",
+      "updatedAt": "20260312",
+      "isActive": "N",
+      "desc": "설명",
+      "fileNm": "월간 결산 보고"
+    }
+  },
+  {
+    "id": 2,
+    "parent": 0,
+    "droppable": true,
+    "text": "정보팀",
+    "data": {
+      "code": "AS001",
+      "createdAt": "20260312",
+      "updatedAt": "20260312",
+      "isActive": "N",
+      "desc": "설명",
+      "fileNm": "월간 결산 보고"
+    }
+  },
+  {
+    "id": "a14aff75-bb26-449c-bafb-ed601739481e",
+    "parent": 0,
+    "droppable": true,
+    "fileNm": "월간 결산 보고",
+    "text": "ㅁㄴㅇㅁㄴㅇㅁㄴㅇ",
+    "data": {
+      "code": "AS001",
+      "createdAt": "20260312",
+      "updatedAt": "20260312",
+      "isActive": "N",
+      "desc": "설명",
+      "fileNm": "월간 결산 보고"
+    }
+  }
+]
